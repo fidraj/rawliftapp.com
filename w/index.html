@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A workout from RawLift</title>
+  <meta name="description" content="Someone shared a workout with you. Open it in RawLift.">
+  <meta property="og:title" content="A workout from RawLift">
+  <meta property="og:description" content="Open it in RawLift to save it or start it.">
+  <meta property="og:image" content="https://rawliftapp.com/assets/icon.png">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/icon.png">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <header class="wrap narrow top">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="">RawLift</a>
+  </header>
+
+  <main class="wrap narrow" id="main">
+    <p class="eyebrow">Shared with you</p>
+    <h1 class="display" id="name">A workout from RawLift</h1>
+    <p class="muted" id="meta"></p>
+    <ul class="ex-list" id="list"></ul>
+
+    <div class="btn-row">
+      <a class="btn primary" id="open">Open in RawLift</a>
+      <a class="btn" data-appstore>Get RawLift on the App Store</a>
+    </div>
+    <p class="muted small">Don't have RawLift yet? Get it, then come back and tap Open in RawLift. Or copy this link, open RawLift and tap <b>Add from a shared link</b> under Saved workouts.</p>
+    <div class="copy-row">
+      <input id="link" readonly aria-label="Link to this workout">
+      <button class="btn" id="copy" type="button">Copy link</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap narrow">
+      <span>© <span data-year>2026</span> RawLift</span>
+      <a href="/">Home</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy Policy</a>
+    </div>
+  </footer>
+  <script type="module" src="/assets/site.js"></script>
+  <script type="module" src="/w/share.js"></script>
+</body>
+</html>
