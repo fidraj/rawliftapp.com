@@ -21,9 +21,7 @@ files are public, never the app's code.
 Publish or update:
 
 ```sh
-# once: create the public repo and turn on Pages
-gh repo create rawliftapp.com --public
-# every time:
+# the public repo is fidraj/rawliftapp.com, cloned at ../rawliftapp.com
 rsync -a --delete --exclude .git site/ ../rawliftapp.com/
 cd ../rawliftapp.com && git add -A && git commit -m "Update site" && git push
 ```
@@ -31,9 +29,11 @@ cd ../rawliftapp.com && git add -A && git commit -m "Update site" && git push
 Pages settings: Deploy from a branch, `main`, `/ (root)`. Custom domain `rawliftapp.com` (the
 `CNAME` file sets it), then tick Enforce HTTPS once the certificate is issued.
 
-DNS at the registrar: four `A` records for `rawliftapp.com` to `185.199.108.153`,
-`185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` for `www` to
-`<github-user>.github.io`.
+DNS at Cloudflare (set up 2026-12-08): four `A` records for `rawliftapp.com` to `185.199.108.153`,
+`185.199.109.153`, `185.199.110.153`, `185.199.111.153`, four `AAAA` records to
+`2606:50c0:8000::153` to `2606:50c0:8003::153`, and a `CNAME` for `www` to `fidraj.github.io`.
+All are DNS only (grey cloud): proxied records stop GitHub from issuing the certificate. The MX,
+SPF and DKIM records belong to Cloudflare Email Routing; leave them alone.
 
 ## Things to fill in at launch
 
@@ -42,8 +42,6 @@ DNS at the registrar: four `A` records for `rawliftapp.com` to `185.199.108.153`
 - `.well-known/apple-app-site-association`: replace `TEAMID` with the Team ID from
   developer.apple.com › Membership. Check it's served with
   `curl -sI https://rawliftapp.com/.well-known/apple-app-site-association`.
-- `support@rawliftapp.com` must receive mail: set up free email forwarding at the registrar
-  (Cloudflare Email Routing or Porkbun forwarding) to your own inbox.
 
 `npm run site` in the app repo refreshes the generated files (exercise names, icon, fonts,
 screenshots).
