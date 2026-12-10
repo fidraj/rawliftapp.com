@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TEAMID.com.fidraj.rawlift"],
+        "appIDs": ["PKYUCZVRVK.com.fidraj.rawlift"],
         "components": [
           { "/": "/w/*", "comment": "Shared workouts open straight in the app" }
         ]
